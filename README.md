@@ -2,10 +2,10 @@
 
 Sito vetrina del **Negozio Dello Buono** di Montella (AV).
 
-- **Indirizzo:** Via del Corso 162-164, 83048 Montella (AV)
+- **Indirizzo:** Via del Corso 170, 83048 Montella (AV)
 - **Telefono:** 0827 61162 · 0827 601095
 - **Email:** info@dellobuono.it
-- **Orari:** lunedì – sabato 8:30–13:00 / 16:30–20:00 · domenica chiuso
+- **Orari:** lunedì – sabato 9:00–13:00 / 16:30–20:00 · domenica chiuso
 
 ## Stack
 

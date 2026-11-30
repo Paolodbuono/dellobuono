@@ -3,12 +3,12 @@ const FESTIVI = []
 /** Orario settimanale: indice 0 = domenica. */
 export const settimana = [
   { giorno: 'Domenica', fasce: [] },
-  { giorno: 'Lunedì', fasce: [['08:30', '13:00'], ['16:30', '20:00']] },
-  { giorno: 'Martedì', fasce: [['08:30', '13:00'], ['16:30', '20:00']] },
-  { giorno: 'Mercoledì', fasce: [['08:30', '13:00'], ['16:30', '20:00']] },
-  { giorno: 'Giovedì', fasce: [['08:30', '13:00'], ['16:30', '20:00']] },
-  { giorno: 'Venerdì', fasce: [['08:30', '13:00'], ['16:30', '20:00']] },
-  { giorno: 'Sabato', fasce: [['08:30', '13:00'], ['16:30', '20:00']] },
+  { giorno: 'Lunedì', fasce: [['09:00', '13:00'], ['16:30', '20:00']] },
+  { giorno: 'Martedì', fasce: [['09:00', '13:00'], ['16:30', '20:00']] },
+  { giorno: 'Mercoledì', fasce: [['09:00', '13:00'], ['16:30', '20:00']] },
+  { giorno: 'Giovedì', fasce: [['09:00', '13:00'], ['16:30', '20:00']] },
+  { giorno: 'Venerdì', fasce: [['09:00', '13:00'], ['16:30', '20:00']] },
+  { giorno: 'Sabato', fasce: [['09:00', '13:00'], ['16:30', '20:00']] },
 ]
 
 const minuti = (hhmm) => {

@@ -1,17 +1,17 @@
 export const negozio = {
   nome: 'Negozio Dello Buono',
   claim: 'Elettrodomestici, regali e casalinghi nel cuore di Montella',
-  indirizzo: 'Via del Corso 162-164',
+  indirizzo: 'Via del Corso 170',
   cap: '83048 Montella (AV)',
   telefono: '0827 61162',
   telefono2: '0827 601095',
   email: 'info@dellobuono.it',
   mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Via+del+Corso+162+83048+Montella+AV',
+    'https://www.google.com/maps/search/?api=1&query=Via+del+Corso+170+83048+Montella+AV',
 }
 
 export const orari = [
-  { giorno: 'Lunedì – Sabato', mattina: '8:30 – 13:00', pomeriggio: '16:30 – 20:00' },
+  { giorno: 'Lunedì – Sabato', mattina: '9:00 – 13:00', pomeriggio: '16:30 – 20:00' },
   { giorno: 'Domenica', mattina: 'Chiuso', pomeriggio: 'Chiuso' },
 ]
 
@@ -41,7 +41,7 @@ export const reparti = [
   {
     numero: '04',
     titolo: 'Telefonia e ricariche',
-    testo: 'Ricariche, offerte e assistenza per le principali reti, in negozio.',
+    testo: 'Punto vendita WindTre e Very Mobile: offerte, ricariche e assistenza, in negozio.',
     icona: 'telefono',
   },
 ]
@@ -72,6 +72,7 @@ export const marquee = [
   'Regali',
   'Casalinghi',
   'Regali per ogni occasione',
+  'WindTre e Very Mobile',
   'Assistenza',
   'Montella',
 ]

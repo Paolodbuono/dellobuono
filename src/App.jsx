@@ -22,7 +22,7 @@ const ICONE = {
   telefono: IconTelefono,
 }
 
-const MAPS_QUERY = 'Via del Corso 162, 83048 Montella AV'
+const MAPS_QUERY = 'Via del Corso 170, 83048 Montella AV'
 const tel = negozio.telefono.replace(/\s/g, '')
 
 function FotoNegozio({ className = '' }) {
@@ -49,7 +49,7 @@ function Hero() {
         <div className="hero-copy">
           <p className="hero-kicker">
             <IconPin />
-            Montella (AV) · Via del Corso 162-164
+            Montella (AV) · Via del Corso 170
             <span className="kicker-sep" aria-hidden="true" />
             <StatoApertura />
           </p>
@@ -88,7 +88,7 @@ function Hero() {
       <div className="wrap hero-foot">
         <div>
           <strong>Lun – Sab</strong>
-          <span>8:30–13:00 · 16:30–20:00</span>
+          <span>9:00–13:00 · 16:30–20:00</span>
         </div>
         <div>
           <strong>Elettrodomestici</strong>
@@ -176,7 +176,7 @@ function Negozio() {
           <figure className="store-photo">
             <FotoNegozio />
           </figure>
-          <span className="store-caption">La vetrina di Via del Corso 162-164</span>
+          <span className="store-caption">La vetrina di Via del Corso 170</span>
         </Reveal>
 
         <div className="store-body">
@@ -221,7 +221,7 @@ function Mappa() {
       <div className="map-frame">
         {attiva ? (
           <iframe
-            title="Mappa: Negozio Dello Buono, Via del Corso 162, Montella"
+            title="Mappa: Negozio Dello Buono, Via del Corso 170, Montella"
             src={src}
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
@@ -233,7 +233,7 @@ function Mappa() {
               <IconPin />
             </span>
             <strong>Carica la mappa</strong>
-            <small>Via del Corso 162-164 · Montella</small>
+            <small>Via del Corso 170 · Montella</small>
             <em>
               La mappa si collega a Google solo quando la apri: nessun cookie di terze
               parti prima del tuo consenso.
