@@ -6,6 +6,7 @@ export const negozio = {
   telefono: '0827 61162',
   telefono2: '0827 601095',
   email: 'info@dellobuono.it',
+  instagram: 'negoziodellobuono',
   mapsUrl:
     'https://www.google.com/maps/search/?api=1&query=Via+del+Corso+170+83048+Montella+AV',
 }

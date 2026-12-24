@@ -9,6 +9,7 @@ import {
   IconTelefono,
   IconPin,
   IconOrologio,
+  IconInstagram,
   IconArrow,
   IconPhone,
 } from './components/Icons'
@@ -213,6 +214,64 @@ function Negozio() {
   )
 }
 
+/** Riquadro ufficiale del profilo: mostra da solo gli ultimi post, e solo dopo il clic. */
+function Instagram() {
+  const [attivo, setAttivo] = useState(false)
+  const [pronto, setPronto] = useState(false)
+  const profilo = `https://www.instagram.com/${negozio.instagram}/`
+
+  return (
+    <section className="section" id="instagram">
+      <div className="wrap store-grid insta-grid">
+        <Reveal>
+          <p className="kicker">
+            <em>03</em> Instagram
+          </p>
+          <h2 className="display">
+            Le novità,
+            <br />
+            <span className="muted-ink">giorno per giorno.</span>
+          </h2>
+          <p className="lead-soft">
+            Idee regalo, tavola e cucina, dal profilo del negozio.
+          </p>
+          <a className="btn btn-primary" href={profilo} target="_blank" rel="noreferrer">
+            <IconInstagram />
+            Seguici su Instagram
+          </a>
+        </Reveal>
+
+        <Reveal delay={120} className="insta-frame">
+          <button
+            type="button"
+            className="map-placeholder"
+            disabled={attivo}
+            onClick={() => setAttivo(true)}
+          >
+            <span className="map-pin" aria-hidden="true">
+              <IconInstagram />
+            </span>
+            <strong>{attivo ? 'Carico i post…' : 'Guarda gli ultimi post'}</strong>
+            <small>@{negozio.instagram}</small>
+            <em>
+              I post si collegano a Instagram solo quando li apri: nessun cookie di terze parti
+              prima del tuo consenso.
+            </em>
+          </button>
+          {attivo && (
+            <iframe
+              className={pronto ? 'is-pronto' : ''}
+              title="Gli ultimi post del Negozio Dello Buono su Instagram"
+              src={`${profilo}embed/`}
+              onLoad={() => setPronto(true)}
+            />
+          )}
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
 function Mappa() {
   const [attiva, setAttiva] = useState(false)
   const src = `https://www.google.com/maps?q=${encodeURIComponent(MAPS_QUERY)}&z=17&hl=it&output=embed`
@@ -255,7 +314,7 @@ function DoveSiamo() {
       <div className="wrap">
         <Reveal className="section-head">
           <p className="kicker kicker-light">
-            <em>03</em> Dove siamo
+            <em>04</em> Dove siamo
           </p>
           <h2 className="display">
             In centro a Montella,
@@ -326,7 +385,7 @@ function Cta() {
     <section className="cta">
       <div className="wrap cta-inner">
         <p className="kicker">
-          <em>04</em> Passa a trovarci
+          <em>05</em> Passa a trovarci
         </p>
         <a className="cta-phone" href={`tel:${tel}`}>
           {negozio.telefono}
@@ -387,6 +446,7 @@ export default function App() {
         <Marquee />
         <Reparti />
         <Negozio />
+        <Instagram />
         <DoveSiamo />
         <Cta />
       </main>

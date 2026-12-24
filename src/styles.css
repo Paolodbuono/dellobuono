@@ -1099,6 +1099,44 @@ img {
   color: rgba(244, 241, 255, 0.5);
 }
 
+/* ---------- Instagram ---------- */
+
+.insta-grid {
+  align-items: center;
+}
+
+.insta-frame {
+  position: relative;
+  container-type: inline-size;
+  justify-self: end;
+  width: 100%;
+  max-width: 560px;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--indigo-950);
+  box-shadow: var(--shadow);
+}
+
+/* testata del riquadro + due file di foto quadrate */
+.insta-frame .map-placeholder,
+.insta-frame iframe {
+  height: calc(158px + 66.67cqw);
+}
+
+.insta-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  border: 0;
+  background: var(--white);
+  opacity: 0;
+  transition: opacity 0.3s var(--ease);
+}
+
+.insta-frame iframe.is-pronto {
+  opacity: 1;
+}
+
 /* ---------- Barra rapida (telefono) ---------- */
 
 .barra-tel {
@@ -1167,6 +1205,10 @@ img {
   .store-grid,
   .dove-grid {
     grid-template-columns: 1fr;
+  }
+
+  .insta-frame {
+    justify-self: start;
   }
 
   .bento {

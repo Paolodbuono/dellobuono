@@ -63,6 +63,16 @@ export function IconOrologio(props) {
   )
 }
 
+export function IconInstagram(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" {...base} {...props}>
+      <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M16.8 7.2v.01" />
+    </svg>
+  )
+}
+
 export function IconArrow(props) {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" {...base} {...props}>
