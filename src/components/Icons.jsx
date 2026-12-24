@@ -54,6 +54,15 @@ export function IconPin(props) {
   )
 }
 
+export function IconOrologio(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" {...base} {...props}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 7v5l3.5 2" />
+    </svg>
+  )
+}
+
 export function IconArrow(props) {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" {...base} {...props}>

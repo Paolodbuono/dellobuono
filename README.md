@@ -39,6 +39,11 @@ Tutti i testi, i recapiti, gli orari e i reparti stanno in un unico file:
 - `src/components/Icons.jsx` — icone SVG disegnate a mano (niente emoji, niente librerie)
 - `src/styles.css` — design system: colori, tipografia, spaziature
 
+## Post e volantini
+
+`tools/volantino.html` (doppio clic): foto, titolo, prezzo e riga facoltativa, poi **Scarica** dà un PNG
+1080 × 1350 pronto per Instagram. La foto resta sul PC. Non fa parte del sito pubblicato.
+
 ## Design system (2026)
 
 Scelte e perché:

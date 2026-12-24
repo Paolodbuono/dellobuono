@@ -35,6 +35,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 40px; /* l'intestazione resta sopra */
   -webkit-text-size-adjust: 100%;
 }
 
@@ -1098,6 +1099,45 @@ img {
   color: rgba(244, 241, 255, 0.5);
 }
 
+/* ---------- Barra rapida (telefono) ---------- */
+
+.barra-tel {
+  position: fixed;
+  z-index: 50; /* sotto l'header: il menu aperto la copre */
+  inset: auto 12px 12px;
+  display: none;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 6px;
+  padding: 7px;
+  border-radius: 20px;
+  background: var(--white);
+  box-shadow: 0 0 0 1px var(--line), 0 16px 40px -10px rgba(14, 9, 38, 0.5);
+}
+
+.barra-tel a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: 56px;
+  border-radius: 14px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--indigo-800);
+  transition: transform 0.25s var(--ease), background 0.25s var(--ease);
+}
+
+.barra-tel a:first-child {
+  background: var(--gold);
+  color: #1a1105;
+}
+
+.barra-tel a:active {
+  transform: scale(0.96);
+}
+
 /* ---------- Reveal on scroll ---------- */
 
 .reveal {
@@ -1152,8 +1192,17 @@ img {
     display: flex;
   }
 
-  .header-actions .btn span {
+  /* "Chiama" è già nella barra in basso */
+  .header-actions .btn {
     display: none;
+  }
+
+  .barra-tel {
+    display: grid;
+  }
+
+  .site-footer {
+    padding-bottom: 7rem;
   }
 }
 

@@ -8,6 +8,7 @@ import {
   IconTavola,
   IconTelefono,
   IconPin,
+  IconOrologio,
   IconArrow,
   IconPhone,
 } from './components/Icons'
@@ -357,6 +358,26 @@ function Footer() {
   )
 }
 
+/** Solo su telefono: le tre azioni utili sempre sotto il pollice. */
+function BarraTelefono() {
+  return (
+    <nav className="barra-tel" aria-label="Azioni rapide">
+      <a href={`tel:${tel}`}>
+        <IconPhone width="22" height="22" />
+        Chiama
+      </a>
+      <a href={negozio.mapsUrl} target="_blank" rel="noreferrer">
+        <IconPin width="22" height="22" />
+        Indicazioni
+      </a>
+      <a href="#orari">
+        <IconOrologio width="22" height="22" />
+        Orari
+      </a>
+    </nav>
+  )
+}
+
 export default function App() {
   return (
     <>
@@ -370,6 +391,7 @@ export default function App() {
         <Cta />
       </main>
       <Footer />
+      <BarraTelefono />
     </>
   )
 }
