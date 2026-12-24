@@ -1099,31 +1099,94 @@ img {
   color: rgba(244, 241, 255, 0.5);
 }
 
-/* ---------- Instagram ---------- */
+/* ---------- Instagram e Facebook ---------- */
 
-.insta-grid {
+.social-grid {
   align-items: center;
 }
 
-.insta-frame {
-  position: relative;
-  container-type: inline-size;
+.social-post {
   justify-self: end;
   width: 100%;
-  max-width: 560px;
+  max-width: 500px; /* larghezza massima del riquadro di Facebook */
+}
+
+.social-scelta {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-bottom: 0.9rem;
+  padding: 4px;
+  border-radius: 14px;
+  background: var(--lilac-100);
+}
+
+.social-scelta::before {
+  content: '';
+  position: absolute;
+  inset: 4px 50% 4px 4px;
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 0 0 1px var(--line), 0 6px 14px -8px rgba(14, 9, 38, 0.4);
+  transition: transform 0.3s var(--ease);
+}
+
+.social-scelta.is-secondo::before {
+  transform: translateX(100%);
+}
+
+.social-scelta button {
+  position: relative;
+  min-height: 44px;
+  border: 0;
+  background: none;
+  font: 600 0.94rem var(--font-body);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.25s var(--ease), transform 0.25s var(--ease);
+}
+
+.social-scelta button[aria-pressed='true'] {
+  color: var(--indigo-800);
+}
+
+.social-scelta button:active {
+  transform: scale(0.96);
+}
+
+.social-frame {
+  position: relative;
+  container-type: inline-size;
   overflow: hidden;
   border-radius: var(--radius);
   background: var(--indigo-950);
   box-shadow: var(--shadow);
 }
 
-/* testata del riquadro + due file di foto quadrate */
-.insta-frame .map-placeholder,
-.insta-frame iframe {
+/* il secondo riquadro sta sopra il primo: si passa dall'uno all'altro in dissolvenza */
+.social-riquadro {
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s var(--ease), visibility 0.3s;
+}
+
+.social-riquadro + .social-riquadro {
+  position: absolute;
+  inset: 0;
+}
+
+.social-riquadro.is-visibile {
+  visibility: visible;
+  opacity: 1;
+}
+
+/* testata di Instagram + due file di foto quadrate */
+.social-riquadro .map-placeholder,
+.social-riquadro iframe {
   height: calc(158px + 66.67cqw);
 }
 
-.insta-frame iframe {
+.social-riquadro iframe {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -1133,7 +1196,7 @@ img {
   transition: opacity 0.3s var(--ease);
 }
 
-.insta-frame iframe.is-pronto {
+.social-riquadro iframe.is-pronto {
   opacity: 1;
 }
 
@@ -1207,7 +1270,7 @@ img {
     grid-template-columns: 1fr;
   }
 
-  .insta-frame {
+  .social-post {
     justify-self: start;
   }
 

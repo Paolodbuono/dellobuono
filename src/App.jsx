@@ -10,6 +10,7 @@ import {
   IconPin,
   IconOrologio,
   IconInstagram,
+  IconFacebook,
   IconArrow,
   IconPhone,
 } from './components/Icons'
@@ -214,58 +215,116 @@ function Negozio() {
   )
 }
 
+const SOCIAL = [
+  {
+    nome: 'Instagram',
+    utente: negozio.instagram,
+    Icona: IconInstagram,
+    profilo: `https://www.instagram.com/${negozio.instagram}/`,
+    riquadro: () => `https://www.instagram.com/${negozio.instagram}/embed/`,
+  },
+  {
+    nome: 'Facebook',
+    utente: negozio.facebook,
+    Icona: IconFacebook,
+    profilo: `https://www.facebook.com/${negozio.facebook}`,
+    // il riquadro di Facebook vuole le misure esatte
+    riquadro: (w, h) =>
+      `https://www.facebook.com/plugins/page.php?href=${encodeURIComponent(`https://www.facebook.com/${negozio.facebook}`)}&tabs=timeline&width=${w}&height=${h}&adapt_container_width=true&locale=it_IT`,
+  },
+]
+
 /** Riquadro ufficiale del profilo: mostra da solo gli ultimi post, e solo dopo il clic. */
-function Instagram() {
-  const [attivo, setAttivo] = useState(false)
+function Riquadro({ social, visibile }) {
+  const [src, setSrc] = useState('')
   const [pronto, setPronto] = useState(false)
-  const profilo = `https://www.instagram.com/${negozio.instagram}/`
+  const { nome, utente, Icona, riquadro } = social
 
   return (
-    <section className="section" id="instagram">
-      <div className="wrap store-grid insta-grid">
+    <div className={`social-riquadro ${visibile ? 'is-visibile' : ''}`}>
+      <button
+        type="button"
+        className="map-placeholder"
+        disabled={Boolean(src)}
+        onClick={(e) => setSrc(riquadro(e.currentTarget.offsetWidth, e.currentTarget.offsetHeight))}
+      >
+        <span className="map-pin" aria-hidden="true">
+          <Icona />
+        </span>
+        <strong>{src ? 'Carico i post…' : `Guarda i post su ${nome}`}</strong>
+        <small>@{utente}</small>
+        <em>
+          I post si collegano a {nome} solo quando li apri: nessun cookie di terze parti prima
+          del tuo consenso.
+        </em>
+      </button>
+      {src && (
+        <iframe
+          className={pronto ? 'is-pronto' : ''}
+          title={`Gli ultimi post del Negozio Dello Buono su ${nome}`}
+          src={src}
+          onLoad={() => setPronto(true)}
+        />
+      )}
+    </div>
+  )
+}
+
+function Social() {
+  const [scelto, setScelto] = useState(0)
+
+  return (
+    <section className="section" id="social">
+      <div className="wrap store-grid social-grid">
         <Reveal>
           <p className="kicker">
-            <em>03</em> Instagram
+            <em>03</em> Instagram e Facebook
           </p>
           <h2 className="display">
             Le novità,
             <br />
             <span className="muted-ink">giorno per giorno.</span>
           </h2>
-          <p className="lead-soft">
-            Idee regalo, tavola e cucina, dal profilo del negozio.
-          </p>
-          <a className="btn btn-primary" href={profilo} target="_blank" rel="noreferrer">
-            <IconInstagram />
-            Seguici su Instagram
-          </a>
+          <p className="lead-soft">Idee regalo, tavola e cucina, dai profili del negozio.</p>
+          <div className="hero-actions">
+            {SOCIAL.map(({ nome, profilo, Icona }) => (
+              <a
+                key={nome}
+                className="btn btn-primary"
+                href={profilo}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={`Seguici su ${nome}`}
+              >
+                <Icona />
+                {nome}
+              </a>
+            ))}
+          </div>
         </Reveal>
 
-        <Reveal delay={120} className="insta-frame">
-          <button
-            type="button"
-            className="map-placeholder"
-            disabled={attivo}
-            onClick={() => setAttivo(true)}
+        <Reveal delay={120} className="social-post">
+          <div
+            className={`social-scelta ${scelto ? 'is-secondo' : ''}`}
+            role="group"
+            aria-label="Scegli quali post vedere"
           >
-            <span className="map-pin" aria-hidden="true">
-              <IconInstagram />
-            </span>
-            <strong>{attivo ? 'Carico i post…' : 'Guarda gli ultimi post'}</strong>
-            <small>@{negozio.instagram}</small>
-            <em>
-              I post si collegano a Instagram solo quando li apri: nessun cookie di terze parti
-              prima del tuo consenso.
-            </em>
-          </button>
-          {attivo && (
-            <iframe
-              className={pronto ? 'is-pronto' : ''}
-              title="Gli ultimi post del Negozio Dello Buono su Instagram"
-              src={`${profilo}embed/`}
-              onLoad={() => setPronto(true)}
-            />
-          )}
+            {SOCIAL.map(({ nome }, i) => (
+              <button
+                key={nome}
+                type="button"
+                aria-pressed={scelto === i}
+                onClick={() => setScelto(i)}
+              >
+                {nome}
+              </button>
+            ))}
+          </div>
+          <div className="social-frame">
+            {SOCIAL.map((s, i) => (
+              <Riquadro key={s.nome} social={s} visibile={scelto === i} />
+            ))}
+          </div>
         </Reveal>
       </div>
     </section>
@@ -446,7 +505,7 @@ export default function App() {
         <Marquee />
         <Reparti />
         <Negozio />
-        <Instagram />
+        <Social />
         <DoveSiamo />
         <Cta />
       </main>

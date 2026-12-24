@@ -73,6 +73,14 @@ export function IconInstagram(props) {
   )
 }
 
+export function IconFacebook(props) {
+  return (
+    <svg viewBox="0 0 24 24" width="20" height="20" {...base} {...props}>
+      <path d="M14 21v-7.5h3l.5-3.5H14V7.800c0-1.100.5-1.800 1.900-1.800h1.800V3.100c-.7-.1-1.500-.1-2.300-.1-2.700 0-4.400 1.600-4.400 4.400V10H8v3.500h3V21Z" />
+    </svg>
+  )
+}
+
 export function IconArrow(props) {
   return (
     <svg viewBox="0 0 24 24" width="18" height="18" {...base} {...props}>
